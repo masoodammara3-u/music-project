@@ -129,21 +129,53 @@ footer p{color:#FFD700;font-weight:500;}
   .navbar .nav-links{flex-direction:column;position:absolute;top:70px;right:0;background:rgba(0,0,0,0.95);width:200px;padding:15px;display:none;}
   .navbar .nav-links li{margin:15px 0;}
 }
+@media(max-width:550px){
+.bottom-player{flex-direction:column;gap:10px;text-align:center};
+}
+@media(max-width:768px){
+.hero{padding:70px 15px;margin:15px;}
+.hero h1{font-size:2.5rem;}
+.hero p{font-size:1.2rem;}
+}
+@media(max-width:480px){
+.hero h1{font-size:2rem;}
+.hero p{font-size:1rem;}
+}
+@media(max-width:768px){
+.navbar{padding:15px 20px;}
+.menu-btn{display:block;}
+.navbar .nav-links{
+flex-direction:column;position:absolute;top:70px;right:0;background:rgba(0,0,0,0.95);
+width:200px;padding:15px;display:none;border-radius:10px;
+}
+.navbar .nav-links.show{display:block;}
+.navbar .nav-links li{margin:15px 0;}
+}
+@media(max-width:768px){.slide img{height:250px;}}
+@media(max-width:480px){.slide img{height:180px;}}
+@media(max-width:768px){
+.videos-grid,.card-grid{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+.video-card img,.card img{height:180px;}
+}
+@media(max-width:768px){.gallery-item{width:200px;}}
+@media(max-width:480px){.gallery-item{width:160px;}}
 </style>
 </head>
 <body>
 
-<!-- Navbar -->
 <nav class="navbar">
-  <div class="logo">Sky Music</div>
-  <ul class="nav-links">
-    <li><a href="#music">Featured</a></li>
-    <li><a href="#videos">Videos</a></li>
-    <li><a href="#gallery">Albums</a></li>
-    <li><a href="#playlist">Playlists</a></li>
-    <li><a href="#community">Community</a></li>
-    <li><a href="#about">About</a></li>
-  </ul>
+<div class="logo">Sky Music</div>
+<div class="menu-btn" id="menuBtn">&#9776;</div>
+<ul class="nav-links" id="navLinks">
+<li><a href="#music">Featured</a></li>
+<li><a href="#videos">Videos</a></li>
+<li><a href="#gallery">Albums</a></li>
+<li><a href="#playlist">Playlists</a></li>
+<li><a href="#community">Community</a></li>
+<li><a href="#about">About</a></li>
+</ul>
 </nav>
 
 <!-- Main Content -->
@@ -179,6 +211,10 @@ footer p{color:#FFD700;font-weight:500;}
 <section id="gallery" class="fade-in">
   <h2>Albums</h2>
   <div class="gallery-container">
+    <div class="gallery-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNoPfj5t5h3V2s8ZEACtbEm9B2s3zk-V9N3w&s"><h3>All</h3></div>
+    <div class="gallery-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZFGQo9rzzr2lNEbTH-92Leb7bTOMnjLT4aQ&s"><h3>Romance</h3></div>
+    <div class="gallery-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfbw2uMLPthfdOudisIMbdVCSHpItJoPwz0w&s"><h3>Sad</h3></div>
+    <div class="gallery-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSH4lur_ZRRplrusaixdUTeK7dG_xVFPQCiVQ&s"><h3>Chill</h3></div>
     <div class="gallery-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNoPfj5t5h3V2s8ZEACtbEm9B2s3zk-V9N3w&s"><h3>Relax</h3></div>
     <div class="gallery-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZFGQo9rzzr2lNEbTH-92Leb7bTOMnjLT4aQ&s"><h3>Romance</h3></div>
     <div class="gallery-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfbw2uMLPthfdOudisIMbdVCSHpItJoPwz0w&s"><h3>Sad</h3></div>
