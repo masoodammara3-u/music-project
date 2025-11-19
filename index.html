@@ -22,10 +22,41 @@ section{padding:60px 20px;position:relative;}
   backdrop-filter:blur(10px);box-shadow:0 4px 20px rgba(0,0,0,0.7);
 }
 .navbar .logo{font-size:1.8rem;font-weight:bold;color:#FFD700;letter-spacing:1px;}
-.navbar .nav-links{list-style:none;display:flex;}
-.navbar .nav-links li{margin-left:25px;}
 .navbar .nav-links li a{font-weight:500;padding:5px 10px;border-radius:5px;}
 .navbar .nav-links li a:hover{background:rgba(255,215,0,0.2);color:#fff;transform:scale(1.05);}
+/* Hamburger button */
+.menu-btn {
+  display: none;
+  font-size: 30px;
+  color: #FFD700;
+  cursor: pointer;
+}
+
+/* Show hamburger on mobile and hide nav-links initially */
+@media(max-width:768px){
+  .menu-btn {
+    display: block;
+  }
+  .navbar .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: rgba(0,0,0,0.95);
+    width: 200px;
+    padding: 15px;
+    border-radius: 10px;
+    z-index: 99;
+  }
+  .navbar .nav-links.show {
+    display: flex;
+  }
+  .navbar .nav-links li {
+    margin: 15px 0;
+  }
+}
+
 
 /* --- Hero Section --- */
 .hero{
@@ -79,7 +110,7 @@ section{padding:60px 20px;position:relative;}
 /* --- Gallery --- */
 .gallery-container{overflow-x:auto;white-space:nowrap;padding:20px;}
 .gallery-container::-webkit-scrollbar{height:10px;}
-.gallery-container::-webkit-scrollbar-thumb{background:#FFD700;border-radius:5px;}
+gallery-container::-webkit-scrollbar-thumb{background:#FFD700;border-radius:5px;}
 .gallery-item{
   display:inline-block;width:250px;margin-right:20px;background:rgba(255,255,255,0.05);
   border-radius:20px;text-align:center;transition:transform 0.3s,box-shadow 0.3s;backdrop-filter:blur(10px);
@@ -129,54 +160,43 @@ footer p{color:#FFD700;font-weight:500;}
   .navbar .nav-links{flex-direction:column;position:absolute;top:70px;right:0;background:rgba(0,0,0,0.95);width:200px;padding:15px;display:none;}
   .navbar .nav-links li{margin:15px 0;}
 }
-@media(max-width:550px){
-.bottom-player{flex-direction:column;gap:10px;text-align:center};
-}
+
 @media(max-width:768px){
-.hero{padding:70px 15px;margin:15px;}
-.hero h1{font-size:2.5rem;}
-.hero p{font-size:1.2rem;}
+  .hero{padding:70px 15px;margin:15px;}
+  .slide img{height:250px;}
+  .videos-grid,.card-grid{grid-template-columns:1fr;}
+  .gallery-item{width:200px;}
+  .bottom-player{flex-direction:column;gap:10px;text-align:center;}
 }
+
 @media(max-width:480px){
-.hero h1{font-size:2rem;}
-.hero p{font-size:1rem;}
+  .hero h1{font-size:2rem;}
+  .hero p{font-size:1rem;}
+  .navbar .logo{font-size:1.3rem;}
+  .slide img,.video-card img,.card img{height:180px;}
+  .gallery-item{width:160px;}
 }
-@media(max-width:768px){
-.navbar{padding:15px 20px;}
-.menu-btn{display:block;}
-.navbar .nav-links{
-flex-direction:column;position:absolute;top:70px;right:0;background:rgba(0,0,0,0.95);
-width:200px;padding:15px;display:none;border-radius:10px;
-}
-.navbar .nav-links.show{display:block;}
-.navbar .nav-links li{margin:15px 0;}
-}
-@media(max-width:768px){.slide img{height:250px;}}
-@media(max-width:480px){.slide img{height:180px;}}
-@media(max-width:768px){
-.videos-grid,.card-grid{grid-template-columns:1fr;}
-}
-@media(max-width:480px){
-.video-card img,.card img{height:180px;}
-}
-@media(max-width:768px){.gallery-item{width:200px;}}
-@media(max-width:480px){.gallery-item{width:160px;}}
+
 </style>
 </head>
 <body>
 
 <nav class="navbar">
-<div class="logo">Sky Music</div>
-<div class="menu-btn" id="menuBtn">&#9776;</div>
-<ul class="nav-links" id="navLinks">
-<li><a href="#music">Featured</a></li>
-<li><a href="#videos">Videos</a></li>
-<li><a href="#gallery">Albums</a></li>
-<li><a href="#playlist">Playlists</a></li>
-<li><a href="#community">Community</a></li>
-<li><a href="#about">About</a></li>
-</ul>
+  <div class="logo">Sky Music</div>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#music">Featured</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#gallery">Albums</a></li>
+    <li><a href="#playlist">Playlists</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+
+  <!-- Hamburger button -->
+  <div class="menu-btn" id="menuBtn">☰</div>
 </nav>
+
 
 <!-- Main Content -->
 <div id="main-content">
@@ -312,6 +332,22 @@ window.addEventListener('scroll',()=>{
     if(top<screen){fader.classList.add('visible');}
   });
 });
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("show");
+});
+
+// Optional: close menu when a link is clicked
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("show");
+  });
+});
+
+
 </script>
 
 </body>
